@@ -41,6 +41,34 @@ func TestStabilized(t *testing.T) {
 	}
 }
 
+func TestPullStart(t *testing.T) {
+	now := time.Unix(1_000_000, 0)
+	wait := 240 * time.Second
+	var zero time.Time
+	// 空位不限，或者还有空位：马上开始，不加节点
+	if start, nr := pullStart(now, 5, 0, zero, wait); !start.Equal(now) || !nr.IsZero() {
+		t.Errorf("slots=0 应马上开始：%v %v", start, nr)
+	}
+	if start, nr := pullStart(now, 2, 3, zero, wait); !start.Equal(now) || !nr.IsZero() {
+		t.Errorf("还有空位应马上开始：%v %v", start, nr)
+	}
+	// 放不下：加一个节点，等 240 s
+	start, nr := pullStart(now, 3, 3, zero, wait)
+	if !start.Equal(now.Add(wait)) || !nr.Equal(now.Add(wait)) {
+		t.Errorf("空位已满应等新节点：%v %v", start, nr)
+	}
+	// 节点正在加：后来的实例等同一个节点，不重新计时
+	later := now.Add(15 * time.Second)
+	if start, nr2 := pullStart(later, 4, 3, nr, wait); !start.Equal(nr) || !nr2.Equal(nr) {
+		t.Errorf("应等同一个节点：%v %v", start, nr2)
+	}
+	// 节点已经加好：马上开始
+	after := now.Add(300 * time.Second)
+	if start, _ := pullStart(after, 4, 3, nr, wait); !start.Equal(after) {
+		t.Errorf("节点已加好应马上开始：%v", start)
+	}
+}
+
 func TestSchedule(t *testing.T) {
 	sched, err := parseSchedule("+400s=2, +20s=4")
 	if err != nil {

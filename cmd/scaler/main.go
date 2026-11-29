@@ -15,6 +15,10 @@
 // 定时（-schedule）：负载开始后到了某个时刻，把最少副本数调到某个值，例如 +20s=4,+400s=2。
 // “负载开始”取 scripts/run3.sh 写入的 data/run-start；没有这个文件时定时不生效。
 //
+// 两层伸缩（选做 O2，-slots、-node-wait）：现有节点只有 -slots 个空位。已有 -slots 个实例时再新建的实例
+// 放不下，要等集群伸缩器加一个节点（-node-wait，默认 240 s）才开始拉镜像，相当于 Kubernetes 里 Pending 的 Pod
+// （L-11 第 17 页）。新节点只加一次，加好以后放得下其余的实例；这一次运行里不缩节点。-slots 0 表示空位不限。
+//
 // 管理接口（-admin）：GET /instances、GET /config、POST /rollout?version=v2&mode=graceful|naive（任务 D1 的滚动发布）。
 // 需要 root：systemd-run 要在系统实例里创建服务。退出时（Ctrl-C）停止自己启动的全部实例。
 package main
@@ -71,10 +75,12 @@ type options struct {
 	LB         string  `json:"lb"`
 	Prom       string  `json:"prom"`
 	Admin      string  `json:"admin"`
+	Slots      int     `json:"slots"`
+	NodeWait   string  `json:"node_wait"`
 	Started    string  `json:"started"`
 
-	sync, downWindow, pull time.Duration
-	schedule               []schedEntry
+	sync, downWindow, pull, nodeWait time.Duration
+	schedule                         []schedEntry
 }
 
 type schedEntry struct {
@@ -109,6 +115,8 @@ type scaler struct {
 	insts []*instance
 	hist  []histEntry // 最近的期望数，用于缩容的稳定窗口
 	busy  bool        // 正在滚动发布，暂停决策
+
+	nodeReady time.Time // 选做 O2：新加的节点何时可用；零值表示还没有加节点
 
 	runStart time.Time
 	runMtime time.Time
@@ -149,8 +157,10 @@ func main() {
 	flag.StringVar(&o.LB, "lb", "http://127.0.0.1:8090", "lbd 的管理接口")
 	flag.StringVar(&o.Prom, "prom", "http://127.0.0.1:9090", "Prometheus 的地址")
 	flag.StringVar(&o.Admin, "admin", "127.0.0.1:8091", "scaler 自己的管理接口")
+	flag.IntVar(&o.Slots, "slots", 0, "选做 O2：现有节点的空位数；已有这么多实例时，新实例要等加节点（-node-wait）；0 表示不限")
+	flag.DurationVar(&o.nodeWait, "node-wait", 240*time.Second, "选做 O2：加一个节点要多久（集群伸缩器发现 Pending、建机器、节点就绪）")
 	flag.Parse()
-	o.Sync, o.DownWindow, o.Pull = o.sync.String(), o.downWindow.String(), o.pull.String()
+	o.Sync, o.DownWindow, o.Pull, o.NodeWait = o.sync.String(), o.downWindow.String(), o.pull.String(), o.nodeWait.String()
 	o.Started = time.Now().Format(time.RFC3339)
 	if err := o.check(); err != nil {
 		log.Fatal(err)
@@ -198,6 +208,9 @@ func (o *options) check() error {
 	}
 	if o.Quota < 1 {
 		return errors.New("-quota 至少为 1（%）")
+	}
+	if o.Slots < 0 || o.nodeWait < 0 {
+		return errors.New("-slots、-node-wait 不能为负")
 	}
 	sched, err := parseSchedule(o.Schedule)
 	if err != nil {
@@ -301,10 +314,30 @@ func newScaler(o options) (*scaler, error) {
 }
 
 func (s *scaler) describe() string {
-	if s.opt.Mode == "fixed" {
-		return fmt.Sprintf("固定 %d 个实例", s.opt.Replicas)
+	nodes := ""
+	if s.opt.Slots > 0 {
+		nodes = fmt.Sprintf("；现有节点 %d 个空位，加节点要 %v", s.opt.Slots, s.opt.nodeWait)
 	}
-	return fmt.Sprintf("按信号伸缩，目标 %g，%d～%d 个，定时表 %q", s.opt.Target, s.opt.Min, s.opt.Max, s.opt.Schedule)
+	if s.opt.Mode == "fixed" {
+		return fmt.Sprintf("固定 %d 个实例%s", s.opt.Replicas, nodes)
+	}
+	return fmt.Sprintf("按信号伸缩，目标 %g，%d～%d 个，定时表 %q%s", s.opt.Target, s.opt.Min, s.opt.Max, s.opt.Schedule, nodes)
+}
+
+// pullStart 是选做 O2 的两层伸缩：新实例何时能开始拉镜像。active 是新建之前已有的实例数（不含停止中的）。
+// 空位够（slots 为 0 或 active < slots）时马上开始；放不下时要等新节点：还没有加过节点就从 now 起等 nodeWait，
+// 已经在加（或已加好）就等到 nodeReady。返回开始拉镜像的时刻和更新后的 nodeReady。
+func pullStart(now time.Time, active, slots int, nodeReady time.Time, nodeWait time.Duration) (time.Time, time.Time) {
+	if slots <= 0 || active < slots {
+		return now, nodeReady
+	}
+	if nodeReady.IsZero() {
+		nodeReady = now.Add(nodeWait)
+	}
+	if nodeReady.After(now) {
+		return nodeReady, nodeReady
+	}
+	return now, nodeReady
 }
 
 func (s *scaler) tRun(now time.Time) string {
@@ -518,8 +551,16 @@ func (s *scaler) create(version string, assumeUp bool, why string) *instance {
 		port++
 	}
 	now := time.Now()
+	start, ready := pullStart(now, s.activeCount(), s.opt.Slots, s.nodeReady, s.opt.nodeWait)
+	if start.After(now) {
+		if s.nodeReady.IsZero() {
+			log.Printf("现有节点的 %d 个空位已满，加一个节点，%s 可用", s.opt.Slots, ready.Format("15:04:05"))
+		}
+		why += fmt.Sprintf("；空位已满（%d 个），等新节点 %.0f s", s.opt.Slots, start.Sub(now).Seconds())
+	}
+	s.nodeReady = ready
 	in := &instance{port: port, addr: "127.0.0.1:" + strconv.Itoa(port), unit: fmt.Sprintf("lab3-inst-%d", port),
-		version: version, state: stPulling, created: now, pullUntil: now.Add(s.opt.pull), assumeUp: assumeUp}
+		version: version, state: stPulling, created: now, pullUntil: start.Add(s.opt.pull), assumeUp: assumeUp}
 	s.insts = append(s.insts, in)
 	s.logInst(in, "created", why)
 	return in
