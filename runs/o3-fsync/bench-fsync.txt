@@ -1,0 +1,6 @@
+开始: 2026-11-30T01:06:41+08:00
+数据目录: data/o3-bench → /dev/vda1 ext4，盘 vda
+命令: bin/enrolld -bench-fsync 2000 -data data/o3-bench
+fsync 次数 2000，总耗时 3.00 s，数据目录 data/o3-bench
+fsync 耗时（毫秒）：mean 1.495  p50 1.273  p90 2.070  p99 3.934  max 7.738
+按平均值推算，一个写者串行 fsync 每秒最多约 669 次（= 1000 / 1.495）

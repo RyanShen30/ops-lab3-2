@@ -5,6 +5,7 @@
 #   o3-four   固定 4 个实例，同样的阶段：加实例能否提高写 TPS
 #   o3-qps    B2 的方法，信号二：-mode reactive -min 2 -max 4 -target $CW，到达曲线 $PLAN
 #   o3-cpu    B2 的方法，信号一（CPU 利用率，目标 0.7），同一条曲线
+#   o3-group  对照：固定 1 个实例，改用组提交（-sync group），同样的阶段
 # 每次经 lbd 的运行结束后，用 promsteps 按阶段查询 deploy/queries-o3.txt，写进 runs/<名字>/o3.csv。
 #
 # 用法（仓库根目录；node_exporter、Prometheus 已经启动；需要 root）：
@@ -40,15 +41,17 @@ for name in "$@"; do
       2>&1 | as_user tee "runs/$name/bench-fsync.txt"
     continue
   fi
+  iargs=$ARGS
   case $name in
+    o3-group) sargs=(-mode fixed -replicas 1); want=1; load=(-rates "$RATES" -step 20s); iargs="-warmup 60s -work 1000000 -sync group" ;;
     o3-one) sargs=(-mode fixed -replicas 1); want=1; load=(-rates "$RATES" -step 20s) ;;
     o3-four) sargs=(-mode fixed -replicas 4); want=4; load=(-rates "$RATES" -step 20s) ;;
     o3-qps) sargs=(-mode reactive -min 2 -max 4 -target "${CW:?需要 CW}" -signal "$QPS"); want=2; load=(-plan "${PLAN:?需要 PLAN}") ;;
     o3-cpu) sargs=(-mode reactive -min 2 -max 4 -signal "$CPU"); want=2; load=(-plan "${PLAN:?需要 PLAN}") ;;
     *) echo "不认识的名字 $name" >&2; exit 1 ;;
   esac
-  echo "== $(date +%T) $name：启动 scaler ${sargs[*]}"
-  taskset -c 0-1 bin/scaler "${sargs[@]}" -cpus 2 -args "$ARGS" >"data/scaler-$name.log" 2>&1 &
+  echo "== $(date +%T) $name：启动 scaler ${sargs[*]}；实例参数 $iargs"
+  taskset -c 0-1 bin/scaler "${sargs[@]}" -cpus 2 -args "$iargs" >"data/scaler-$name.log" 2>&1 &
   pid=$!
   for _ in $(seq 300); do
     [ "$(ready_count)" -ge "$want" ] && break
