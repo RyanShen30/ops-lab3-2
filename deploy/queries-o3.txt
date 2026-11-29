@@ -1,0 +1,15 @@
+# 选做 O3：写路径 /api/enroll 经 lbd 分到 scaler 的实例（job="instances"）。scripts/o3.sh 每次运行结束后用 promsteps
+# 对每个阶段执行一遍，结果写进 runs/<名字>/o3.csv。${window} 是阶段窗口；${disk} 是数据目录所在的盘。
+inst_up             count(up{job="instances"} == 1)
+write_tps           sum(rate(http_requests_total{job="instances",route="/api/enroll",code=~"2.."}[${window}]))
+write_5xx_per_s     sum(rate(http_requests_total{job="instances",route="/api/enroll",code=~"5.."}[${window}])) or vector(0)
+server_p99_ms       1000 * histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="instances",route="/api/enroll"}[${window}])))
+inflight_avg        sum(avg_over_time(http_inflight_requests{job="instances",route="/api/enroll"}[${window}]))
+fsync_per_s         sum(rate(enroll_fsync_duration_seconds_count{job="instances"}[${window}]))
+fsync_mean_ms       1000 * sum(rate(enroll_fsync_duration_seconds_sum{job="instances"}[${window}])) / sum(rate(enroll_fsync_duration_seconds_count{job="instances"}[${window}]))
+fsync_p99_ms        1000 * histogram_quantile(0.99, sum by (le) (rate(enroll_fsync_duration_seconds_bucket{job="instances"}[${window}])))
+cpu_util_avg        avg(rate(cgroup_cpu_usage_seconds_total{job="instances"}[${window}])) / 0.25
+disk_w_per_s        rate(node_disk_writes_completed_total{device="${disk}"}[${window}])
+disk_f_per_s        rate(node_disk_flush_requests_total{device="${disk}"}[${window}])
+disk_w_await_ms     1000 * rate(node_disk_write_time_seconds_total{device="${disk}"}[${window}]) / rate(node_disk_writes_completed_total{device="${disk}"}[${window}])
+disk_util           rate(node_disk_io_time_seconds_total{device="${disk}"}[${window}])
