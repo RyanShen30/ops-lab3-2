@@ -1,0 +1,18 @@
+2026-11-30T00:22:56+08:00
+Result=oom-kill
+ExecMainStatus=9
+MemoryMax=209715200
+MemorySwapMax=0
+Environment=
+ActiveState=failed
+
+journal:
+2026-11-30T00:21:56+08:00 ecs-59c8 systemd[1]: Started lab3-a.service - /home/wsd/projects/ops-lab3-2/bin/enrolld -addr 127.0.0.1:8081 -data /home/wsd/projects/ops-lab3-2/data/a.
+2026-11-30T00:21:56+08:00 ecs-59c8 enrolld[3172588]: 2026/11/30 00:21:56 enrolld v1 监听 127.0.0.1:8081；GOMAXPROCS=4；cgroup /sys/fs/cgroup/system.slice/lab3-a.service；预热 0s；读：work=200000、pool=32、db-ms=2；写：sync=each
+2026-11-30T00:22:23+08:00 ecs-59c8 systemd[1]: lab3-a.service: A process of this unit has been killed by the OOM killer.
+2026-11-30T00:22:23+08:00 ecs-59c8 systemd[1]: lab3-a.service: Main process exited, code=killed, status=9/KILL
+2026-11-30T00:22:23+08:00 ecs-59c8 systemd[1]: lab3-a.service: Failed with result 'oom-kill'.
+
+dmesg:
+[Mon Nov 30 00:22:18 2026] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=lab3-a.service,mems_allowed=0,oom_memcg=/system.slice/lab3-a.service,task_memcg=/system.slice/lab3-a.service,task=enrolld,pid=3172588,uid=1001
+[Mon Nov 30 00:22:18 2026] Memory cgroup out of memory: Killed process 3172588 (enrolld) total-vm:1463292kB, anon-rss:203716kB, file-rss:6016kB, shmem-rss:0kB, UID:1001 pgtables:504kB oom_score_adj:0

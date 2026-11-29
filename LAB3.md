@@ -337,6 +337,31 @@ D2 中三个实例第一次在同一秒被 OOM 杀死（第 62 秒），8101 与
 - **CPU 代价**：每个报表请求是一个 8 MiB 的 `[]byte`，不含指针，GC 标记很便宜。预计 GC 次数增加，但 GC 的 CPU 时间仍很小（每秒几毫秒，不到 1% 核）。每请求 CPU 的变化主要来自分配和清零，而不是 GC。
 - **两者各管什么**：GOMEMLIMIT 是 Go 运行时内部的软上限，只决定何时更积极地回收、何时归还内存。它看不到 Go 以外的内存（cgroup 还计入页缓存、内核内存），也减少不了仍在使用的数据，超过时只是 GC 更频繁，不会报错。MemoryMax 是内核对整个 cgroup 的硬上限，超过且回收不回来时，内核直接 OOM 杀进程。
 
+实测。启动命令是 `sudo systemd-run --unit=lab3-a --uid=$(id -u) --gid=$(id -g) -p MemoryMax=200M -p MemorySwapMax=0 [--setenv=GOMEMLIMIT=170MiB] $PWD/bin/enrolld -addr 127.0.0.1:8081 -data $PWD/data/a`，压测为 `GEN_CPUS=0-1 scripts/run.sh <名字> -url 'http://127.0.0.1:8081/api/report?mb=8&ms=500' -rates 10,20,30 -step 20s`。下表由 `scripts/table.sh` 生成。服务状态、memory 事件、systemd 与内核日志见各目录的 `service-result.txt`。
+
+**基线：200 MiB，不设 GOMEMLIMIT**。原始数据见 [steps.csv](runs/o1-base/steps.csv) · [red.csv](runs/o1-base/red.csv) · [service-result.txt](runs/o1-base/service-result.txt)。
+
+| step | target_rps | ok_rps | error_rate | p99_ms | inflight_avg | report_inflight_max | rss_max_mb | heap_max_mb | mem_current_max_mb | gc_per_s | gc_cpu_ms_per_s | cpu_ms_per_req |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 10 | 9.1 | 0.0000 | 505.53 | 4.66667 | 8 | 131.141 | 121.42 | 126.102 | 1.78571 | 1.54496 | 2.21202 |
+| 2 | 20 | 1.8 | 0.9091 | 505.31 | - | - | - | - | - | - | - | - |
+| all | - | 5.5 | 0.6228 | 505.48 | - | - | - | - | - | - | - | - |
+
+**GOMEMLIMIT=170MiB，200 MiB**。原始数据见 [steps.csv](runs/o1-gml170/steps.csv) · [red.csv](runs/o1-gml170/red.csv) · [service-result.txt](runs/o1-gml170/service-result.txt)。
+
+| step | target_rps | ok_rps | error_rate | p99_ms | inflight_avg | report_inflight_max | rss_max_mb | heap_max_mb | mem_current_max_mb | gc_per_s | gc_cpu_ms_per_s | cpu_ms_per_req |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 10 | 9.1 | 0.0000 | 505.54 | 4.13333 | 9 | 138.23 | 113.413 | 133.539 | 1.71429 | 1.45006 | 2.07964 |
+| 2 | 20 | 19.6 | 0.0076 | 505.11 | 8.86667 | 14 | 171.496 | 153.538 | 166.609 | 3 | 2.84766 | 1.60447 |
+| 3 | 30 | 0.0 | 1.0000 | - | - | - | - | - | - | - | - | - |
+| all | - | 9.6 | 0.5212 | 505.38 | - | - | - | - | - | - | - | - |
+
+- **是否被杀、在哪一阶段**：两次都被 cgroup OOM 杀死（`Result=oom-kill`，内核日志为 `CONSTRAINT_MEMCG`），被杀的阶段推后了一个。基线在 20 请求/秒阶段开始后 3.5 秒被杀（内核日志 00:22:23.53，阶段从 00:22:20 开始），396 个请求只成功 36 个，30 请求/秒阶段因 `-stop-below` 未执行，与 `a3-oom` 相同。设了 GOMEMLIMIT 后，20 请求/秒阶段 396 个成功 393 个，3 个错误是被杀时还在途的请求。进程在 30 请求/秒阶段开始后 1.0 秒被杀（00:23:40.98，阶段从 00:23:40 开始），该阶段 623 个全部失败。两次被杀时 `anon-rss` 都约 199 MiB（203716 kB、203644 kB），即碰到了 200 MiB 的硬上限。时刻取自 `journalctl -k -o short-precise`，`service-result.txt` 中 `dmesg -T` 的时刻比 journal 早约 5 秒，是 `dmesg -T` 换算的偏差。
+- **内存**：20 请求/秒阶段 RSS 峰值 171.5 MiB，cgroup 内存峰值 166.6 MiB，基本压在 170 MiB 的软上限上。同样负载下，不设 GOMEMLIMIT 的 [a3-mem320](runs/a3-mem320/red.csv) RSS 峰值为 314.8 MiB。在途峰值 14 个，约 112 MiB 存活数据，比 170 MiB 小，GC 有余地把多出的部分回收掉。30 请求/秒时存活数据本身就接近 200 MiB，GC 无能为力。
+- **GC 次数与 CPU 代价**：20 请求/秒时 GC 为 3.0 次/秒。同负载、不设限的 `a3-mem320` 第 2 阶段为 1.93 次/秒，约为它的 1.6 倍，比预测的 2～4 倍少。本次第 1 阶段（10 请求/秒，限额未起作用）为 1.71 次/秒，与基线的 1.79 次/秒相当。GC 的 CPU 为 2.85 ms/秒，约 0.3% 核。每请求 CPU 为 1.60 ms，`a3-mem320` 为 1.92 ms，没有变大。代价确实很小，与预测一致：8 MiB 的报表缓冲不含指针，标记几乎不花时间。
+
+结论：GOMEMLIMIT 去掉的是“堆长到存活量 2 倍才回收”带来的那部分余量，没有减少存活数据本身。用它，200 MiB 就能撑住 20 请求/秒的目标负载；不用它，A3 的改法一要 320 MiB。负载再高、存活数据超过上限时照样会被杀，所以它要和 `-report-max` 这类有界并发一起用：后者限制存活数据，前者让 GC 在上限内工作。GOMEMLIMIT 应当比 MemoryMax 低一截（本组用 85%），留出 Go 运行时以外的内存（页缓存、内核内存、线程栈）。成立条件是存活数据不含指针、GC 便宜。若存活数据是大量小对象且接近软上限，GC 会频繁运行，CPU 代价会明显变大（Go 用 GC CPU 限制器把它限制在约 50%），表现为“越来越慢”而不是“被杀”。
+
 ## 8. 成员分工
 
 每位成员一行，只填写 GitHub 用户名，无需填写姓名；行数应与小组人数一致。
