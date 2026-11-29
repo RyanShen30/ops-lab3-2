@@ -1,0 +1,149 @@
+unix_ms,time,backend,event,detail
+1795969948789,00:32:28.789,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795969950289,00:32:30.289,127.0.0.1:8101,up,连续成功 2 次
+1795969950798,00:32:30.798,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795969953789,00:32:33.789,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795969955298,00:32:35.298,127.0.0.1:8102,up,连续成功 2 次
+1795969958797,00:32:38.797,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795969960289,00:32:40.289,127.0.0.1:8101,up,连续成功 2 次
+1795969963788,00:32:43.788,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795969965297,00:32:45.297,127.0.0.1:8102,up,连续成功 2 次
+1795969968798,00:32:48.798,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795969971289,00:32:51.289,127.0.0.1:8101,up,连续成功 2 次
+1795969974789,00:32:54.789,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795969976298,00:32:56.298,127.0.0.1:8102,up,连续成功 2 次
+1795969977295,00:32:57.295,127.0.0.1:8103,added,init=down
+1795969979797,00:32:59.797,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795969981289,00:33:01.289,127.0.0.1:8101,up,连续成功 2 次
+1795969984790,00:33:04.790,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795969987297,00:33:07.297,127.0.0.1:8102,up,连续成功 2 次
+1795969990798,00:33:10.798,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795969991289,00:33:11.289,127.0.0.1:8101,up,连续成功 2 次
+1795969992297,00:33:12.297,127.0.0.1:8104,added,init=down
+1795969994790,00:33:14.790,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795969997298,00:33:17.298,127.0.0.1:8102,up,连续成功 2 次
+1795970000797,00:33:20.797,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970002289,00:33:22.289,127.0.0.1:8101,up,连续成功 2 次
+1795970005790,00:33:25.790,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970007297,00:33:27.297,127.0.0.1:8102,up,连续成功 2 次
+1795970010798,00:33:30.798,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970012289,00:33:32.289,127.0.0.1:8101,up,连续成功 2 次
+1795970015790,00:33:35.790,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970017298,00:33:37.298,127.0.0.1:8102,up,连续成功 2 次
+1795970020798,00:33:40.798,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970022289,00:33:42.289,127.0.0.1:8101,up,连续成功 2 次
+1795970025788,00:33:45.788,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970027297,00:33:47.297,127.0.0.1:8102,up,连续成功 2 次
+1795970030798,00:33:50.798,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970032289,00:33:52.289,127.0.0.1:8101,up,连续成功 2 次
+1795970035789,00:33:55.789,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970038298,00:33:58.298,127.0.0.1:8102,up,连续成功 2 次
+1795970039296,00:33:59.296,127.0.0.1:8103,up,连续成功 2 次
+1795970041798,00:34:01.798,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970042289,00:34:02.289,127.0.0.1:8101,up,连续成功 2 次
+1795970042796,00:34:02.796,127.0.0.1:8103,down,"连续失败 3 次：Get ""http://127.0.0.1:8103/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970044369,00:34:04.369,127.0.0.1:8102,up,连续成功 2 次
+1795970045297,00:34:05.297,127.0.0.1:8103,up,连续成功 2 次
+1795970045788,00:34:05.788,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970047798,00:34:07.798,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970049289,00:34:09.289,127.0.0.1:8101,up,连续成功 2 次
+1795970049298,00:34:09.298,127.0.0.1:8102,up,连续成功 2 次
+1795970049797,00:34:09.797,127.0.0.1:8103,down,"连续失败 3 次：Get ""http://127.0.0.1:8103/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970052798,00:34:12.798,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970053790,00:34:13.790,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970054296,00:34:14.296,127.0.0.1:8103,up,连续成功 2 次
+1795970054297,00:34:14.297,127.0.0.1:8104,up,连续成功 2 次
+1795970055297,00:34:15.297,127.0.0.1:8102,up,连续成功 2 次
+1795970057289,00:34:17.289,127.0.0.1:8101,up,连续成功 2 次
+1795970433019,00:40:33.019,127.0.0.1:8101,removed,inflight=0
+1795970433020,00:40:33.020,127.0.0.1:8103,removed,inflight=0
+1795970433020,00:40:33.020,127.0.0.1:8102,removed,inflight=0
+1795970433020,00:40:33.020,127.0.0.1:8104,removed,inflight=0
+1795970464060,00:41:04.060,127.0.0.1:8101,added,init=down
+1795970464070,00:41:04.070,127.0.0.1:8102,added,init=down
+1795970526061,00:42:06.061,127.0.0.1:8101,up,连续成功 2 次
+1795970526071,00:42:06.071,127.0.0.1:8102,up,连续成功 2 次
+1795970676561,00:44:36.561,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970676571,00:44:36.571,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970678062,00:44:38.062,127.0.0.1:8101,up,连续成功 2 次
+1795970678071,00:44:38.071,127.0.0.1:8102,up,连续成功 2 次
+1795970681561,00:44:41.561,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970681571,00:44:41.571,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970684061,00:44:44.061,127.0.0.1:8101,up,连续成功 2 次
+1795970684070,00:44:44.070,127.0.0.1:8102,up,连续成功 2 次
+1795970687562,00:44:47.562,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970687571,00:44:47.571,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970690061,00:44:50.061,127.0.0.1:8101,up,连续成功 2 次
+1795970690071,00:44:50.071,127.0.0.1:8102,up,连续成功 2 次
+1795970693562,00:44:53.562,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970694570,00:44:54.570,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970695063,00:44:55.063,127.0.0.1:8101,up,连续成功 2 次
+1795970698070,00:44:58.070,127.0.0.1:8102,up,连续成功 2 次
+1795970698562,00:44:58.562,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970701571,00:45:01.571,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970704068,00:45:04.068,127.0.0.1:8103,added,init=down
+1795970705061,00:45:05.061,127.0.0.1:8101,up,连续成功 2 次
+1795970708070,00:45:08.070,127.0.0.1:8102,up,连续成功 2 次
+1795970708562,00:45:08.562,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970711571,00:45:11.571,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970715063,00:45:15.063,127.0.0.1:8101,up,连续成功 2 次
+1795970717070,00:45:17.070,127.0.0.1:8102,up,连续成功 2 次
+1795970718561,00:45:18.561,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970720572,00:45:20.572,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970723062,00:45:23.062,127.0.0.1:8101,up,连续成功 2 次
+1795970726070,00:45:26.070,127.0.0.1:8102,up,连续成功 2 次
+1795970726562,00:45:26.562,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970729570,00:45:29.570,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970733061,00:45:33.061,127.0.0.1:8101,up,连续成功 2 次
+1795970736070,00:45:36.070,127.0.0.1:8102,up,连续成功 2 次
+1795970736562,00:45:36.562,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970739571,00:45:39.571,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970743062,00:45:43.062,127.0.0.1:8101,up,连续成功 2 次
+1795970746070,00:45:46.070,127.0.0.1:8102,up,连续成功 2 次
+1795970746561,00:45:46.561,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970749570,00:45:49.570,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970753061,00:45:53.061,127.0.0.1:8101,up,连续成功 2 次
+1795970756070,00:45:56.070,127.0.0.1:8102,up,连续成功 2 次
+1795970756561,00:45:56.561,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970759571,00:45:59.571,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970763062,00:46:03.062,127.0.0.1:8101,up,连续成功 2 次
+1795970765071,00:46:05.071,127.0.0.1:8102,up,连续成功 2 次
+1795970766070,00:46:06.070,127.0.0.1:8103,up,连续成功 2 次
+1795970766562,00:46:06.562,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970768571,00:46:08.571,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970770062,00:46:10.062,127.0.0.1:8101,up,连续成功 2 次
+1795970770569,00:46:10.569,127.0.0.1:8103,down,"连续失败 3 次：Get ""http://127.0.0.1:8103/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970771071,00:46:11.071,127.0.0.1:8102,up,连续成功 2 次
+1795970773562,00:46:13.562,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970775069,00:46:15.069,127.0.0.1:8103,up,连续成功 2 次
+1795970776064,00:46:16.064,127.0.0.1:8101,up,连续成功 2 次
+1795970777571,00:46:17.571,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970779569,00:46:19.569,127.0.0.1:8103,down,"连续失败 3 次：Get ""http://127.0.0.1:8103/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970781069,00:46:21.069,127.0.0.1:8103,up,连续成功 2 次
+1795970781561,00:46:21.561,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970782070,00:46:22.070,127.0.0.1:8102,up,连续成功 2 次
+1795970784569,00:46:24.569,127.0.0.1:8103,down,"连续失败 3 次：Get ""http://127.0.0.1:8103/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970786062,00:46:26.062,127.0.0.1:8101,up,连续成功 2 次
+1795970786570,00:46:26.570,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970787071,00:46:27.071,127.0.0.1:8103,up,连续成功 2 次
+1795970789561,00:46:29.561,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970790570,00:46:30.570,127.0.0.1:8103,down,"连续失败 3 次：Get ""http://127.0.0.1:8103/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970791070,00:46:31.070,127.0.0.1:8102,up,连续成功 2 次
+1795970792063,00:46:32.063,127.0.0.1:8101,up,连续成功 2 次
+1795970794069,00:46:34.069,127.0.0.1:8103,up,连续成功 2 次
+1795970794571,00:46:34.571,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970795561,00:46:35.561,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970797062,00:46:37.062,127.0.0.1:8101,up,连续成功 2 次
+1795970798070,00:46:38.070,127.0.0.1:8102,up,连续成功 2 次
+1795970798569,00:46:38.569,127.0.0.1:8103,down,"连续失败 3 次：Get ""http://127.0.0.1:8103/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970800562,00:46:40.562,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970802570,00:46:42.570,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970803061,00:46:43.061,127.0.0.1:8101,up,连续成功 2 次
+1795970803074,00:46:43.074,127.0.0.1:8103,up,连续成功 2 次
+1795970806562,00:46:46.562,127.0.0.1:8101,down,"连续失败 3 次：Get ""http://127.0.0.1:8101/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970806569,00:46:46.569,127.0.0.1:8103,down,"连续失败 3 次：Get ""http://127.0.0.1:8103/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1795970808069,00:46:48.069,127.0.0.1:8103,up,连续成功 2 次
+1795970808071,00:46:48.071,127.0.0.1:8102,up,连续成功 2 次
+1795970809062,00:46:49.062,127.0.0.1:8101,up,连续成功 2 次
+1795970959074,00:49:19.074,127.0.0.1:8104,added,init=down
+1795971021075,00:50:21.075,127.0.0.1:8104,up,连续成功 2 次
