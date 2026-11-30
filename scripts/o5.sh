@@ -32,6 +32,9 @@ start_haproxy() {
   curl -fsS -m 2 "$STATS" >/dev/null || { echo "HAProxy 没有起来，见 data/haproxy.log" >&2; exit 1; }
 }
 up_count() { curl -fsS -m 2 "$STATS" 2>/dev/null | awk -F, '$1 == "be" && $2 ~ /^s81/ && $18 ~ /^UP/' | wc -l; }
+# 注入：systemd 255 的 systemctl kill 在 SIGKILL 之后可能报“Failed to send signal … to auxiliary processes”并返回非零，
+# 信号其实已经发出（instances.csv 里有 died）。这里不让它中断整个脚本；pause 之后无论如何再补发一次 SIGCONT。
+inject() { scripts/inject.sh "$@" || echo "inject.sh $* 返回非零（见上一行的 systemctl 报错）" >&2; }
 # 等到负载开始后第 $1 秒
 at() {
   local start
@@ -65,12 +68,13 @@ for name in "${names[@]}"; do
   done
   case $name in
     o5-c1)
-      at 60 && scripts/inject.sh kill 8102
-      at 160 && scripts/inject.sh pause 8103 20
+      at 60 && inject kill 8102
+      at 160 && inject pause 8103 20
+      systemctl kill --signal=SIGCONT lab3-inst-8103.service 2>/dev/null || true
       ;;
     o5-c3 | o5-c3-lc)
-      at 60 && scripts/inject.sh slow 8102 12
-      at 180 && scripts/inject.sh restore 8102 25
+      at 60 && inject slow 8102 12
+      at 180 && inject restore 8102 25
       ;;
   esac
   wait "$run" || echo "run3-haproxy.sh 失败，见 data/run3-$name.log" >&2
