@@ -1,0 +1,6 @@
+# 本机这次运行时的防火墙规则（iptables -S INPUT、LAB3-O6）
+-P INPUT ACCEPT
+-A INPUT -d 192.168.0.227/32 ! -i lo -p tcp -m multiport --dports 8080,8101:8104 -j LAB3-O6
+-N LAB3-O6
+-A LAB3-O6 -s 192.168.0.179/32 -j RETURN
+-A LAB3-O6 -j DROP

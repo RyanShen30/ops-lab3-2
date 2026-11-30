@@ -1,0 +1,200 @@
+# kubectl get hpa,deployment -n lab3 -o yaml（负载结束时）
+apiVersion: v1
+items:
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"name":"enrolld","namespace":"lab3"},"spec":{"behavior":{"scaleDown":{},"scaleUp":{}},"maxReplicas":4,"metrics":[{"resource":{"name":"cpu","target":{"averageUtilization":70,"type":"Utilization"}},"type":"Resource"}],"minReplicas":2,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"enrolld"}}}
+    creationTimestamp: "2026-11-30T05:26:58Z"
+    generation: 1
+    name: enrolld
+    namespace: lab3
+    resourceVersion: "1949"
+    uid: 2cd41dde-a350-4734-8503-2d0f304e107b
+  spec:
+    behavior:
+      scaleDown:
+        policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+      scaleUp:
+        policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 0
+    maxReplicas: 4
+    metrics:
+    - resource:
+        name: cpu
+        target:
+          averageUtilization: 70
+          type: Utilization
+      type: Resource
+    minReplicas: 2
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: enrolld
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-30T05:26:58Z"
+      message: recent recommendations were higher than current one, applying the highest
+        recent recommendation
+      reason: ScaleDownStabilized
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-11-30T05:31:58Z"
+      message: the HPA was able to successfully calculate a replica count from cpu
+        resource utilization (percentage of request)
+      reason: ValidMetricFound
+      status: "True"
+      type: ScalingActive
+    - lastTransitionTime: "2026-11-30T05:35:58Z"
+      message: the desired count is within the acceptable range
+      reason: DesiredWithinRange
+      status: "False"
+      type: ScalingLimited
+    - lastTransitionTime: "2026-11-30T05:31:58Z"
+      message: the HPA controller did not scale the workload to zero
+      reason: NotScaledToZero
+      status: "False"
+      type: ScaledToZero
+    currentMetrics:
+    - resource:
+        current:
+          averageUtilization: 7
+          averageValue: 19m
+        name: cpu
+      type: Resource
+    currentReplicas: 4
+    desiredReplicas: 4
+    lastScaleTime: "2026-11-30T05:35:43Z"
+    observedGeneration: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"enrolld","namespace":"lab3"},"spec":{"replicas":2,"selector":{"matchLabels":{"app":"enrolld"}},"template":{"metadata":{"labels":{"app":"enrolld"}},"spec":{"automountServiceAccountToken":false,"containers":[{"args":["-addr",":8080","-data","/data","-version","v1","-warmup","60s","-work","1000000"],"image":"lab3/enrolld:v1","imagePullPolicy":"Never","name":"enrolld","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"failureThreshold":3,"httpGet":{"path":"/readyz","port":8080},"periodSeconds":1,"successThreshold":2,"timeoutSeconds":1},"resources":{"limits":{"cpu":"250m","memory":"128Mi"},"requests":{"cpu":"250m","memory":"128Mi"}},"volumeMounts":[{"mountPath":"/data","name":"data"}]}],"enableServiceLinks":false,"initContainers":[{"command":["sleep","20"],"image":"docker.io/rancher/mirrored-library-busybox:1.37.0","imagePullPolicy":"Never","name":"pull","resources":{"limits":{"cpu":"250m","memory":"128Mi"},"requests":{"cpu":"250m","memory":"128Mi"}}}],"terminationGracePeriodSeconds":30,"volumes":[{"emptyDir":{},"name":"data"}]}}}}
+    creationTimestamp: "2026-11-30T05:26:58Z"
+    generation: 3
+    name: enrolld
+    namespace: lab3
+    resourceVersion: "1891"
+    uid: 8ab78f28-1326-4f34-a599-5ead10e965ea
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 4
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: enrolld
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: enrolld
+      spec:
+        automountServiceAccountToken: false
+        containers:
+        - args:
+          - -addr
+          - :8080
+          - -data
+          - /data
+          - -version
+          - v1
+          - -warmup
+          - 60s
+          - -work
+          - "1000000"
+          image: lab3/enrolld:v1
+          imagePullPolicy: Never
+          name: enrolld
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /readyz
+              port: 8080
+              scheme: HTTP
+            periodSeconds: 1
+            successThreshold: 2
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 250m
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /data
+            name: data
+        dnsPolicy: ClusterFirst
+        enableServiceLinks: false
+        initContainers:
+        - command:
+          - sleep
+          - "20"
+          image: docker.io/rancher/mirrored-library-busybox:1.37.0
+          imagePullPolicy: Never
+          name: pull
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 250m
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - emptyDir: {}
+          name: data
+  status:
+    availableReplicas: 4
+    conditions:
+    - lastTransitionTime: "2026-11-30T05:26:58Z"
+      lastUpdateTime: "2026-11-30T05:28:21Z"
+      message: ReplicaSet "enrolld-5678b4d9bd" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-11-30T05:35:13Z"
+      lastUpdateTime: "2026-11-30T05:35:13Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 3
+    readyReplicas: 4
+    replicas: 4
+    terminatingReplicas: 0
+    updatedReplicas: 4
+kind: List
+metadata:
+  resourceVersion: ""

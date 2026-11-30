@@ -1,0 +1,89 @@
+# 选做 O4：在 k3s 中部署 enrolld，用 HPA 按 CPU 伸缩，与 scaler 的 B2（信号一）对照。
+# 各项参数与 scaler 启动的实例一致：
+#   - CPU 请求 = 上限 = 250m（CFS 配额 25 ms / 100 ms，同 CPUQuota=25%），内存 128Mi（同 -memory 128M），QoS 为 Guaranteed；
+#     HPA 的利用率按请求计算，请求与上限相同，所以 70% 与 scaler 的“用量 ÷ 配额 0.7”是同一个量
+#   - 初始化容器 pull 等 20 s，模拟拉镜像（同 scaler 的 -pull 20s；enrolld 的镜像已导入节点，真正的拉取几乎不花时间）
+#   - 参数 -warmup 60s -work 1000000（同 scaler 的默认 -args）
+#   - 就绪探针与 lbd 的健康检查相同：每 1 s 请求 /readyz，连续失败 3 次判为未就绪，连续成功 2 次恢复；
+#     探针的超时最小只能是 1 s（lbd 为 500 ms）
+#   - Pod 都在核 2 上：k3s 的 kubepods 切片设 AllowedCPUs=2（见 scripts/o4-setup.sh），不在这里写
+# 流量不走 Service：scripts/k8s-bridge.py 把 Pod 的地址登记到 lbd（相当于直接以 Pod 为后端的 Ingress），
+# 负载均衡与健康检查和 B2 完全相同，只有控制环换成了 HPA。
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab3
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enrolld
+  namespace: lab3
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: enrolld
+  template:
+    metadata:
+      labels:
+        app: enrolld
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      initContainers:
+        - name: pull
+          image: docker.io/rancher/mirrored-library-busybox:1.37.0
+          imagePullPolicy: Never
+          command: ["sleep", "20"]
+          resources:
+            requests: {cpu: 250m, memory: 128Mi}
+            limits: {cpu: 250m, memory: 128Mi}
+      containers:
+        - name: enrolld
+          image: lab3/enrolld:v1
+          imagePullPolicy: Never
+          args: ["-addr", ":8080", "-data", "/data", "-version", "v1", "-warmup", "60s", "-work", "1000000"]
+          ports:
+            - {name: http, containerPort: 8080}
+          resources:
+            requests: {cpu: 250m, memory: 128Mi}
+            limits: {cpu: 250m, memory: 128Mi}
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8080}
+            periodSeconds: 1
+            timeoutSeconds: 1
+            failureThreshold: 3
+            successThreshold: 2
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+# HPA：最少 2、最多 4，目标 CPU 利用率 70%（同 scaler 的 -min 2 -max 4 -target 0.7）。
+# behavior 写成空对象：API 服务器会填上默认的伸缩规则（扩容不设稳定窗口，每 15 s 最多翻倍或加 4 个；
+# 缩容稳定窗口 300 s），与不写 behavior 时控制器的行为相同，只是在 kubectl get -o yaml 里看得见。
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: enrolld
+  namespace: lab3
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: enrolld
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+  behavior:
+    scaleUp: {}
+    scaleDown: {}

@@ -1,0 +1,255 @@
+k8s-bridge：Pod → lbd http://127.0.0.1:8090；记录写进 data/
+13:26:58 enrolld-5678b4d9bd-zw8k9 created Deployment 建出 Pod（creationTimestamp 2026-11-30T05:26:58Z）
+13:26:58 enrolld-5678b4d9bd-zbfc5 created Deployment 建出 Pod（creationTimestamp 2026-11-30T05:26:58Z）
+13:26:58 enrolld-5678b4d9bd-zw8k9 pulling 初始化容器 pull 开始（模拟拉镜像 20 s）；调度于 2026-11-30T05:26:58Z，节点 ecs-5355-5d3f
+13:26:58 enrolld-5678b4d9bd-zbfc5 pulling 初始化容器 pull 开始（模拟拉镜像 20 s）；调度于 2026-11-30T05:26:58Z，节点 ecs-5355-5d3f
+13:27:19 enrolld-5678b4d9bd-zw8k9 pulled 初始化容器 pull 结束（2026-11-30T05:27:18Z）
+13:27:19 enrolld-5678b4d9bd-zbfc5 pulled 初始化容器 pull 结束（2026-11-30T05:27:18Z）
+13:27:19 enrolld-5678b4d9bd-zw8k9 started 主容器已启动，预热中；10.42.0.7:8080（startedAt 2026-11-30T05:27:19Z）
+13:27:19 enrolld-5678b4d9bd-zbfc5 started 主容器已启动，预热中；10.42.0.8:8080（startedAt 2026-11-30T05:27:19Z）
+13:28:20 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:28:20 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:28:21 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:28:21 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:31:32 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:31:33 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:31:34 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:31:35 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:31:37 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:31:37 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:31:37 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:31:38 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:31:42 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:31:42 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:31:42 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:31:43 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:31:47 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:31:47 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:31:49 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:31:49 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:31:53 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:31:53 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:31:53 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:31:54 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:31:58 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:31:58 enrolld-5678b4d9bd-lj67m created Deployment 建出 Pod（creationTimestamp 2026-11-30T05:31:58Z）
+13:31:59 enrolld-5678b4d9bd-lj67m pulling 初始化容器 pull 开始（模拟拉镜像 20 s）；调度于 2026-11-30T05:31:58Z，节点 ecs-5355-5d3f
+13:31:59 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:32:00 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:32:00 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:32:04 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:32:04 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:32:04 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:32:05 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:32:09 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:32:11 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:32:11 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:32:11 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:32:15 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:32:15 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:32:15 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:32:15 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:32:19 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:32:19 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:32:20 enrolld-5678b4d9bd-lj67m pulled 初始化容器 pull 结束（2026-11-30T05:32:19Z）
+13:32:20 enrolld-5678b4d9bd-lj67m started 主容器已启动，预热中；10.42.0.9:8080（startedAt 2026-11-30T05:32:20Z）
+13:32:21 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:32:21 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:32:25 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:32:25 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:32:26 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:32:26 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:32:30 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:32:30 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:32:31 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:32:32 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:32:36 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:32:36 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:32:36 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:32:37 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:32:40 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:32:40 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:32:42 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:32:43 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:32:46 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:32:46 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:32:46 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:32:47 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:32:50 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:32:51 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:32:53 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:32:54 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:32:56 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:32:56 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:32:57 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:32:57 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:33:00 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:33:00 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:33:02 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:33:04 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:33:05 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:33:06 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:33:07 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:33:07 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:33:10 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:33:10 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:33:12 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:33:13 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:33:15 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:33:16 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:33:17 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:33:19 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:33:20 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:33:21 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:33:21 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:33:22 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:33:23 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:33:24 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:33:26 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:33:26 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:33:27 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:33:27 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:33:30 enrolld-5678b4d9bd-lj67m k8s-ready Pod 的 Ready 条件为 True
+13:33:30 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:33:31 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:33:31 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:33:31 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:33:32 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:33:34 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:33:35 enrolld-5678b4d9bd-lj67m k8s-unready Pod 的 Ready 条件为 False
+13:33:35 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:33:36 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:33:36 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:33:37 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:33:38 enrolld-5678b4d9bd-lj67m k8s-ready Pod 的 Ready 条件为 True
+13:33:39 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:33:40 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:33:40 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:33:41 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:33:41 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:33:42 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:33:43 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:33:45 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:33:45 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:33:45 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:33:46 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:33:48 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:33:49 enrolld-5678b4d9bd-lj67m k8s-unready Pod 的 Ready 条件为 False
+13:33:49 enrolld-5678b4d9bd-lj67m k8s-ready Pod 的 Ready 条件为 True
+13:33:51 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:33:52 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:33:52 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:33:53 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:33:55 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:33:55 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:33:56 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:33:57 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:33:57 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:33:58 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:34:01 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:34:01 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:34:02 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:34:03 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:34:04 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:34:06 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:34:08 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:34:10 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:34:10 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:34:12 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:34:12 enrolld-5678b4d9bd-lj67m k8s-unready Pod 的 Ready 条件为 False
+13:34:13 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:34:14 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:34:16 enrolld-5678b4d9bd-lj67m k8s-ready Pod 的 Ready 条件为 True
+13:34:16 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:34:17 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:34:18 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:34:18 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:34:19 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:34:20 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:34:21 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:34:21 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:34:22 enrolld-5678b4d9bd-lj67m k8s-unready Pod 的 Ready 条件为 False
+13:34:22 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:34:22 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:34:23 enrolld-5678b4d9bd-lj67m k8s-ready Pod 的 Ready 条件为 True
+13:34:23 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:34:24 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:34:25 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:34:25 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:34:26 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:34:28 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:34:28 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:34:28 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:34:29 enrolld-5678b4d9bd-lj67m k8s-unready Pod 的 Ready 条件为 False
+13:34:29 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:34:29 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:34:30 enrolld-5678b4d9bd-lj67m k8s-ready Pod 的 Ready 条件为 True
+13:34:30 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:34:31 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:34:32 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:34:32 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:34:33 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:34:35 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:34:35 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:34:36 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:34:36 enrolld-5678b4d9bd-lj67m k8s-unready Pod 的 Ready 条件为 False
+13:34:36 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:34:37 enrolld-5678b4d9bd-lj67m k8s-ready Pod 的 Ready 条件为 True
+13:34:38 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:34:38 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:34:38 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:34:39 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:34:40 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:34:41 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:34:42 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:34:43 enrolld-5678b4d9bd-lj67m k8s-unready Pod 的 Ready 条件为 False
+13:34:43 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:34:44 enrolld-5678b4d9bd-lj67m k8s-ready Pod 的 Ready 条件为 True
+13:34:44 enrolld-5678b4d9bd-zw8k9 k8s-ready Pod 的 Ready 条件为 True
+13:34:44 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:34:45 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:34:45 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:34:47 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:34:48 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:34:49 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:34:49 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:34:49 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:34:53 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:34:53 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:34:54 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:34:54 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:34:55 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:34:57 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:35:00 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:35:01 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:35:02 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:35:02 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:35:03 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:35:05 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:35:06 enrolld-5678b4d9bd-lj67m k8s-unready Pod 的 Ready 条件为 False
+13:35:07 enrolld-5678b4d9bd-lj67m k8s-ready Pod 的 Ready 条件为 True
+13:35:08 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:35:09 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:35:10 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:35:12 enrolld-5678b4d9bd-zbfc5 unready lbd 判为不健康
+13:35:12 enrolld-5678b4d9bd-lj67m unready lbd 判为不健康
+13:35:12 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:35:13 enrolld-5678b4d9bd-zbfc5 k8s-ready Pod 的 Ready 条件为 True
+13:35:13 enrolld-5678b4d9bd-zbfc5 ready lbd 判为健康
+13:35:14 enrolld-5678b4d9bd-lj67m ready lbd 判为健康
+13:35:15 enrolld-5678b4d9bd-zw8k9 unready lbd 判为不健康
+13:35:17 enrolld-5678b4d9bd-zw8k9 ready lbd 判为健康
+13:35:43 enrolld-5678b4d9bd-m2n5p created Deployment 建出 Pod（creationTimestamp 2026-11-30T05:35:43Z）
+13:35:44 enrolld-5678b4d9bd-m2n5p pulling 初始化容器 pull 开始（模拟拉镜像 20 s）；调度于 2026-11-30T05:35:43Z，节点 ecs-5355-5d3f
+13:36:05 enrolld-5678b4d9bd-m2n5p pulled 初始化容器 pull 结束（2026-11-30T05:36:04Z）
+13:36:05 enrolld-5678b4d9bd-m2n5p started 主容器已启动，预热中；10.42.0.10:8080（startedAt 2026-11-30T05:36:05Z）
+13:37:07 enrolld-5678b4d9bd-m2n5p k8s-ready Pod 的 Ready 条件为 True
+13:37:07 enrolld-5678b4d9bd-m2n5p ready lbd 判为健康
+13:39:36 enrolld-5678b4d9bd-m2n5p stopped Pod 被删除（deletionTimestamp）
+13:39:36 enrolld-5678b4d9bd-zbfc5 stopped Pod 被删除（deletionTimestamp）
+13:39:36 enrolld-5678b4d9bd-lj67m stopped Pod 被删除（deletionTimestamp）
+13:39:36 enrolld-5678b4d9bd-zw8k9 stopped Pod 被删除（deletionTimestamp）
+13:39:39 enrolld-5678b4d9bd-zw8k9 k8s-unready Pod 的 Ready 条件为 False
+13:39:39 enrolld-5678b4d9bd-zbfc5 k8s-unready Pod 的 Ready 条件为 False
+13:39:39 enrolld-5678b4d9bd-lj67m k8s-unready Pod 的 Ready 条件为 False
+13:39:39 enrolld-5678b4d9bd-m2n5p k8s-unready Pod 的 Ready 条件为 False

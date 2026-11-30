@@ -1,0 +1,303 @@
+unix_ms,time,t_run,instance,version,event,detail
+1796015680317,13:14:40.317,,127.0.0.1:8101,v1,created,扩容
+1796015680317,13:14:40.317,,127.0.0.1:8102,v1,created,扩容
+1796015701336,13:15:01.336,,127.0.0.1:8101,v1,started,进程已启动，预热中
+1796015701360,13:15:01.360,,127.0.0.1:8102,v1,started,进程已启动，预热中
+1796015764321,13:16:04.321,,127.0.0.1:8101,v1,ready,lbd 判为健康
+1796015764326,13:16:04.326,,127.0.0.1:8102,v1,ready,lbd 判为健康
+1796015917320,13:18:37.320,149.3,127.0.0.1:8101,v1,unready,lbd 判为不健康
+1796015918326,13:18:38.326,150.3,127.0.0.1:8102,v1,unready,lbd 判为不健康
+1796015919320,13:18:39.320,151.3,127.0.0.1:8101,v1,ready,lbd 判为健康
+1796015920326,13:18:40.326,152.3,127.0.0.1:8103,v1,created,扩容
+1796015920326,13:18:40.326,152.3,127.0.0.1:8104,v1,created,扩容
+1796015922321,13:18:42.321,154.3,127.0.0.1:8101,v1,unready,lbd 判为不健康
+1796015922326,13:18:42.326,154.3,127.0.0.1:8102,v1,ready,lbd 判为健康
+1796015925326,13:18:45.326,157.3,127.0.0.1:8102,v1,unready,lbd 判为不健康
+1796015929320,13:18:49.320,161.3,127.0.0.1:8101,v1,ready,lbd 判为健康
+1796015932320,13:18:52.320,164.3,127.0.0.1:8101,v1,unready,lbd 判为不健康
+1796015932324,13:18:52.324,164.3,127.0.0.1:8102,v1,ready,lbd 判为健康
+1796015935327,13:18:55.327,167.3,127.0.0.1:8102,v1,unready,lbd 判为不健康
+1796015939320,13:18:59.320,171.3,127.0.0.1:8101,v1,ready,lbd 判为健康
+1796015941325,13:19:01.325,173.3,127.0.0.1:8102,v1,ready,lbd 判为健康
+1796015941338,13:19:01.338,173.3,127.0.0.1:8103,v1,started,进程已启动，预热中
+1796015941348,13:19:01.348,173.3,127.0.0.1:8104,v1,started,进程已启动，预热中
+1796015942320,13:19:02.320,174.3,127.0.0.1:8101,v1,unready,lbd 判为不健康
+1796015944325,13:19:04.325,176.3,127.0.0.1:8102,v1,unready,lbd 判为不健康
+1796015948320,13:19:08.320,180.3,127.0.0.1:8101,v1,ready,lbd 判为健康
+1796015950325,13:19:10.325,182.3,127.0.0.1:8102,v1,ready,lbd 判为健康
+1796015951321,13:19:11.321,183.3,127.0.0.1:8101,v1,unready,lbd 判为不健康
+1796015954324,13:19:14.324,186.3,127.0.0.1:8102,v1,unready,lbd 判为不健康
+1796015957320,13:19:17.320,189.3,127.0.0.1:8101,v1,ready,lbd 判为健康
+1796015960320,13:19:20.320,192.3,127.0.0.1:8101,v1,unready,lbd 判为不健康
+1796015960325,13:19:20.325,192.3,127.0.0.1:8102,v1,ready,lbd 判为健康
+1796015963326,13:19:23.326,195.3,127.0.0.1:8102,v1,unready,lbd 判为不健康
+1796015967320,13:19:27.320,199.3,127.0.0.1:8101,v1,ready,lbd 判为健康
+1796015970320,13:19:30.320,202.3,127.0.0.1:8101,v1,unready,lbd 判为不健康
+1796015970326,13:19:30.326,202.3,127.0.0.1:8102,v1,ready,lbd 判为健康
+1796015973326,13:19:33.326,205.3,127.0.0.1:8102,v1,unready,lbd 判为不健康
+1796015977320,13:19:37.320,209.3,127.0.0.1:8101,v1,ready,lbd 判为健康
+1796015980321,13:19:40.321,212.3,127.0.0.1:8101,v1,unready,lbd 判为不健康
+1796015980327,13:19:40.327,212.3,127.0.0.1:8102,v1,ready,lbd 判为健康
+1796015983327,13:19:43.327,215.3,127.0.0.1:8102,v1,unready,lbd 判为不健康
+1796015987321,13:19:47.321,219.3,127.0.0.1:8101,v1,ready,lbd 判为健康
+1796015990321,13:19:50.321,222.3,127.0.0.1:8101,v1,unready,lbd 判为不健康
+1796015990325,13:19:50.325,222.3,127.0.0.1:8102,v1,ready,lbd 判为健康
+1796015993326,13:19:53.326,225.3,127.0.0.1:8102,v1,unready,lbd 判为不健康
+1796015997321,13:19:57.321,229.3,127.0.0.1:8101,v1,ready,lbd 判为健康
+1796015999329,13:19:59.329,231.3,127.0.0.1:8102,v1,ready,lbd 判为健康
+1796016000329,13:20:00.329,232.3,127.0.0.1:8101,v1,unready,lbd 判为不健康
+1796016002325,13:20:02.325,234.3,127.0.0.1:8102,v1,unready,lbd 判为不健康
+1796016004330,13:20:04.330,236.3,127.0.0.1:8103,v1,ready,lbd 判为健康
+1796016004335,13:20:04.335,236.3,127.0.0.1:8104,v1,ready,lbd 判为健康
+1796016006321,13:20:06.321,238.3,127.0.0.1:8101,v1,ready,lbd 判为健康
+1796016007326,13:20:07.326,239.3,127.0.0.1:8102,v1,ready,lbd 判为健康
+1796016401124,13:26:41.124,633.1,127.0.0.1:8102,v1,stopped,SIGKILL
+1796016401125,13:26:41.125,633.1,127.0.0.1:8101,v1,stopped,SIGKILL
+1796016401128,13:26:41.128,633.1,127.0.0.1:8104,v1,stopped,SIGKILL
+1796016401129,13:26:41.129,633.1,127.0.0.1:8103,v1,stopped,SIGKILL
+1796016418358,13:26:58.358,,enrolld-5678b4d9bd-zw8k9,v1,created,Deployment 建出 Pod（creationTimestamp 2026-11-30T05:26:58Z）
+1796016418383,13:26:58.383,,enrolld-5678b4d9bd-zbfc5,v1,created,Deployment 建出 Pod（creationTimestamp 2026-11-30T05:26:58Z）
+1796016418934,13:26:58.934,,enrolld-5678b4d9bd-zw8k9,v1,pulling,初始化容器 pull 开始（模拟拉镜像 20 s）；调度于 2026-11-30T05:26:58Z，节点 ecs-5355-5d3f
+1796016418972,13:26:58.972,,enrolld-5678b4d9bd-zbfc5,v1,pulling,初始化容器 pull 开始（模拟拉镜像 20 s）；调度于 2026-11-30T05:26:58Z，节点 ecs-5355-5d3f
+1796016439616,13:27:19.616,,enrolld-5678b4d9bd-zw8k9,v1,pulled,初始化容器 pull 结束（2026-11-30T05:27:18Z）
+1796016439630,13:27:19.630,,enrolld-5678b4d9bd-zbfc5,v1,pulled,初始化容器 pull 结束（2026-11-30T05:27:18Z）
+1796016439718,13:27:19.718,,enrolld-5678b4d9bd-zw8k9,v1,started,主容器已启动，预热中；10.42.0.7:8080（startedAt 2026-11-30T05:27:19Z）
+1796016439798,13:27:19.798,,enrolld-5678b4d9bd-zbfc5,v1,started,主容器已启动，预热中；10.42.0.8:8080（startedAt 2026-11-30T05:27:19Z）
+1796016500971,13:28:20.971,,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016500971,13:28:20.971,,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016501627,13:28:21.627,,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016501647,13:28:21.647,,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016692286,13:31:32.286,148.3,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016693790,13:31:33.790,149.8,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016694542,13:31:34.542,150.5,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016695707,13:31:35.707,151.7,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016697299,13:31:37.299,153.3,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016697748,13:31:37.748,153.7,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016697818,13:31:37.818,153.8,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016698803,13:31:38.803,154.8,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016702313,13:31:42.313,158.3,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016702789,13:31:42.789,158.8,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016702942,13:31:42.942,158.9,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016703817,13:31:43.817,159.8,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016707327,13:31:47.327,163.3,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016707915,13:31:47.915,163.9,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016709025,13:31:49.025,165.0,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016709836,13:31:49.836,165.8,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016713155,13:31:53.155,169.2,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016713346,13:31:53.346,169.3,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016713463,13:31:53.463,169.5,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016714850,13:31:54.850,170.8,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016718360,13:31:58.360,174.4,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016718708,13:31:58.708,174.7,enrolld-5678b4d9bd-lj67m,v1,created,Deployment 建出 Pod（creationTimestamp 2026-11-30T05:31:58Z）
+1796016719295,13:31:59.295,175.3,enrolld-5678b4d9bd-lj67m,v1,pulling,初始化容器 pull 开始（模拟拉镜像 20 s）；调度于 2026-11-30T05:31:58Z，节点 ecs-5355-5d3f
+1796016719585,13:31:59.585,175.6,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016720238,13:32:00.238,176.2,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016720867,13:32:00.867,176.9,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016724364,13:32:04.364,180.4,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016724376,13:32:04.376,180.4,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016724627,13:32:04.627,180.6,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016725881,13:32:05.881,181.9,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016729391,13:32:09.391,185.4,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016731406,13:32:11.406,187.4,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016731751,13:32:11.751,187.8,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016731899,13:32:11.899,187.9,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016735408,13:32:15.408,191.4,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016735533,13:32:15.533,191.5,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016735909,13:32:15.909,191.9,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016735946,13:32:15.946,191.9,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016739419,13:32:19.419,195.4,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016739919,13:32:19.919,195.9,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016740068,13:32:20.068,196.1,enrolld-5678b4d9bd-lj67m,v1,pulled,初始化容器 pull 结束（2026-11-30T05:32:19Z）
+1796016740139,13:32:20.139,196.1,enrolld-5678b4d9bd-lj67m,v1,started,主容器已启动，预热中；10.42.0.9:8080（startedAt 2026-11-30T05:32:20Z）
+1796016741571,13:32:21.571,197.6,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016741926,13:32:21.926,197.9,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016745437,13:32:25.437,201.4,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016745695,13:32:25.695,201.7,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016746055,13:32:26.055,202.1,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016746941,13:32:26.941,202.9,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016750084,13:32:30.084,206.1,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016750451,13:32:30.451,206.5,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016751426,13:32:31.426,207.4,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016752958,13:32:32.958,209.0,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016756160,13:32:36.160,212.2,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016756468,13:32:36.468,212.5,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016756969,13:32:36.969,213.0,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016757906,13:32:37.906,213.9,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016760228,13:32:40.228,216.2,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016760251,13:32:40.251,216.3,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016762985,13:32:42.985,219.0,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016763523,13:32:43.523,219.5,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016766294,13:32:46.294,222.3,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016766494,13:32:46.494,222.5,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016766745,13:32:46.745,222.7,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016767159,13:32:47.159,223.2,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016770255,13:32:50.255,226.3,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016771420,13:32:51.420,227.4,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016773199,13:32:53.199,229.2,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016774016,13:32:54.016,230.0,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016776502,13:32:56.502,232.5,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016776774,13:32:56.774,232.8,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016777312,13:32:57.312,233.3,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016777526,13:32:57.526,233.5,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016780284,13:33:00.284,236.3,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016780632,13:33:00.632,236.6,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016782453,13:33:02.453,238.5,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016784044,13:33:04.044,240.0,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016785711,13:33:05.711,241.7,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016786802,13:33:06.802,242.8,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016787303,13:33:07.303,243.3,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016787480,13:33:07.480,243.5,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016790311,13:33:10.311,246.3,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016790837,13:33:10.837,246.8,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016792523,13:33:12.523,248.5,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016793821,13:33:13.821,249.8,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016795878,13:33:15.878,251.9,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016796829,13:33:16.829,252.8,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016797330,13:33:17.330,253.3,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016799646,13:33:19.646,255.6,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016800338,13:33:20.338,256.3,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016801005,13:33:21.005,257.0,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016801341,13:33:21.341,257.3,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016802687,13:33:22.687,258.7,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016803848,13:33:23.848,259.8,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016804850,13:33:24.850,260.8,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016806043,13:33:26.043,262.0,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016806856,13:33:26.856,262.9,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016807357,13:33:27.357,263.4,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016807812,13:33:27.812,263.8,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016810073,13:33:30.073,266.1,enrolld-5678b4d9bd-lj67m,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016810366,13:33:30.366,266.4,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016811169,13:33:31.169,267.2,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016811368,13:33:31.368,267.4,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016811855,13:33:31.855,267.9,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016812873,13:33:32.873,268.9,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016814881,13:33:34.881,270.9,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016815197,13:33:35.197,271.2,enrolld-5678b4d9bd-lj67m,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016815290,13:33:35.290,271.3,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016816385,13:33:36.385,272.4,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016816886,13:33:36.886,272.9,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016817983,13:33:37.983,274.0,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016818289,13:33:38.289,274.3,enrolld-5678b4d9bd-lj67m,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016819393,13:33:39.393,275.4,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016820395,13:33:40.395,276.4,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016820395,13:33:40.395,276.4,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016821159,13:33:41.159,277.2,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016821413,13:33:41.413,277.4,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016822651,13:33:42.651,278.7,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016823404,13:33:43.404,279.4,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016825159,13:33:45.159,281.2,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016825456,13:33:45.456,281.5,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016825911,13:33:45.911,281.9,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016826914,13:33:46.914,282.9,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016828670,13:33:48.670,284.7,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016829363,13:33:49.363,285.4,enrolld-5678b4d9bd-lj67m,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016829833,13:33:49.833,285.8,enrolld-5678b4d9bd-lj67m,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016831177,13:33:51.177,287.2,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016832431,13:33:52.431,288.4,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016832581,13:33:52.581,288.6,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016833935,13:33:53.935,289.9,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016835439,13:33:55.439,291.4,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016835690,13:33:55.690,291.7,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016836706,13:33:56.706,292.7,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016837194,13:33:57.194,293.2,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016837946,13:33:57.946,293.9,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016838448,13:33:58.448,294.4,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016841707,13:34:01.707,297.7,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016841959,13:34:01.959,298.0,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016842460,13:34:02.460,298.5,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016843212,13:34:03.212,299.2,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016844967,13:34:04.967,301.0,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016846210,13:34:06.210,302.2,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016848477,13:34:08.477,304.5,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016850280,13:34:10.280,306.3,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016850983,13:34:10.983,307.0,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016852237,13:34:12.237,308.2,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016852959,13:34:12.959,309.0,enrolld-5678b4d9bd-lj67m,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016853741,13:34:13.741,309.7,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016854744,13:34:14.744,310.7,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016856002,13:34:16.002,312.0,enrolld-5678b4d9bd-lj67m,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016856498,13:34:16.498,312.5,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016857251,13:34:17.251,313.3,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016858003,13:34:18.003,314.0,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016858254,13:34:18.254,314.3,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016859830,13:34:19.830,315.8,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016860364,13:34:20.364,316.4,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016861763,13:34:21.763,317.8,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016861763,13:34:21.763,317.8,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016862129,13:34:22.129,318.1,enrolld-5678b4d9bd-lj67m,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016862403,13:34:22.403,318.4,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016862515,13:34:22.515,318.5,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016863034,13:34:23.034,319.0,enrolld-5678b4d9bd-lj67m,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016863858,13:34:23.858,319.9,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016864270,13:34:24.270,320.3,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016865022,13:34:25.022,321.0,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016865273,13:34:25.273,321.3,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016866349,13:34:26.349,322.3,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016868270,13:34:28.270,324.3,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016868782,13:34:28.782,324.8,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016868783,13:34:28.783,324.8,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016869158,13:34:29.158,325.2,enrolld-5678b4d9bd-lj67m,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016869535,13:34:29.535,325.5,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016869983,13:34:29.983,326.0,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016870290,13:34:30.290,326.3,enrolld-5678b4d9bd-lj67m,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016870448,13:34:30.448,326.4,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016871290,13:34:31.290,327.3,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016872042,13:34:32.042,328.0,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016872293,13:34:32.293,328.3,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016873343,13:34:33.343,329.3,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016875807,13:34:35.807,331.8,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016875879,13:34:35.879,331.9,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016876308,13:34:36.308,332.3,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016876414,13:34:36.414,332.4,enrolld-5678b4d9bd-lj67m,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016876809,13:34:36.809,332.8,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016877034,13:34:37.034,333.0,enrolld-5678b4d9bd-lj67m,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016878274,13:34:38.274,334.3,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016878313,13:34:38.313,334.3,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016878548,13:34:38.548,334.5,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016879817,13:34:39.817,335.8,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016880319,13:34:40.319,336.3,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016881004,13:34:41.004,337.0,enrolld-5678b4d9bd-zw8k9,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016882826,13:34:42.826,338.8,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016883158,13:34:43.158,339.2,enrolld-5678b4d9bd-lj67m,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016883829,13:34:43.829,339.8,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016884132,13:34:44.132,340.1,enrolld-5678b4d9bd-lj67m,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016884255,13:34:44.255,340.3,enrolld-5678b4d9bd-zw8k9,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016884579,13:34:44.579,340.6,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016885333,13:34:45.333,341.3,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016885333,13:34:45.333,341.3,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016887338,13:34:47.338,343.3,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016888842,13:34:48.842,344.8,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016889622,13:34:49.622,345.6,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016889845,13:34:49.845,345.8,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016889845,13:34:49.845,345.8,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016893355,13:34:53.355,349.4,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016893355,13:34:53.355,349.4,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016894358,13:34:54.358,350.4,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016894859,13:34:54.859,350.9,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016895862,13:34:55.862,351.9,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016897868,13:34:57.868,353.9,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016900375,13:35:00.375,356.4,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016901378,13:35:01.378,357.4,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016902381,13:35:02.381,358.4,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016902882,13:35:02.882,358.9,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016903885,13:35:03.885,359.9,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016905891,13:35:05.891,361.9,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016906254,13:35:06.254,362.3,enrolld-5678b4d9bd-lj67m,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016907030,13:35:07.030,363.0,enrolld-5678b4d9bd-lj67m,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016908148,13:35:08.148,364.1,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016909401,13:35:09.401,365.4,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016910906,13:35:10.906,366.9,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016912410,13:35:12.410,368.4,enrolld-5678b4d9bd-zbfc5,v1,unready,lbd 判为不健康
+1796016912661,13:35:12.661,368.7,enrolld-5678b4d9bd-lj67m,v1,unready,lbd 判为不健康
+1796016912746,13:35:12.746,368.7,enrolld-5678b4d9bd-zbfc5,v1,k8s-unready,Pod 的 Ready 条件为 False
+1796016913523,13:35:13.523,369.5,enrolld-5678b4d9bd-zbfc5,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796016913915,13:35:13.915,369.9,enrolld-5678b4d9bd-zbfc5,v1,ready,lbd 判为健康
+1796016914165,13:35:14.165,370.2,enrolld-5678b4d9bd-lj67m,v1,ready,lbd 判为健康
+1796016915419,13:35:15.419,371.4,enrolld-5678b4d9bd-zw8k9,v1,unready,lbd 判为不健康
+1796016917175,13:35:17.175,373.2,enrolld-5678b4d9bd-zw8k9,v1,ready,lbd 判为健康
+1796016943891,13:35:43.891,399.9,enrolld-5678b4d9bd-m2n5p,v1,created,Deployment 建出 Pod（creationTimestamp 2026-11-30T05:35:43Z）
+1796016944503,13:35:44.503,400.5,enrolld-5678b4d9bd-m2n5p,v1,pulling,初始化容器 pull 开始（模拟拉镜像 20 s）；调度于 2026-11-30T05:35:43Z，节点 ecs-5355-5d3f
+1796016965429,13:36:05.429,421.4,enrolld-5678b4d9bd-m2n5p,v1,pulled,初始化容器 pull 结束（2026-11-30T05:36:04Z）
+1796016965499,13:36:05.499,421.5,enrolld-5678b4d9bd-m2n5p,v1,started,主容器已启动，预热中；10.42.0.10:8080（startedAt 2026-11-30T05:36:05Z）
+1796017027429,13:37:07.429,483.4,enrolld-5678b4d9bd-m2n5p,v1,k8s-ready,Pod 的 Ready 条件为 True
+1796017027747,13:37:07.747,483.7,enrolld-5678b4d9bd-m2n5p,v1,ready,lbd 判为健康

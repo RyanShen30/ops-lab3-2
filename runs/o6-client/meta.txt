@@ -1,0 +1,120 @@
+名字: o6-client
+开始: 2026-11-30T12:55:22+08:00
+主机: Linux 6.8.0-147-generic x86_64
+CPU: 4 个逻辑核；General Purpose Processor
+内存: 7556 MiB，available 5941 MiB
+systemd: systemd 255 (255.4-1ubuntu8.18)
+loadgen: 第二台主机 wsd@192.168.0.179（ecs-5355-5d3f），绑定的核 0-1；缺口阈值 0.2s
+lbd: 本机（ecs-59c8）；管理接口经 http://127.0.0.1:8090
+第二台主机: Linux 6.8.0-136-generic x86_64；4 个逻辑核；7556 MiB
+仓库提交: be1a217，未提交的改动 12 处
+压测命令: bin/loadgen '-url' 'http://192.168.0.227:8080/api/courses/1' '-plan' '172@90s,172@90s'
+lbd /config:
+{
+  "addr": "192.168.0.227:8080",
+  "admin": "127.0.0.1:8090",
+  "policy": "rr",
+  "check_path": "/readyz",
+  "check_interval": "1s",
+  "check_timeout": "500ms",
+  "fall": 3,
+  "rise": 2,
+  "timeout": "2s",
+  "outlier": false,
+  "outlier_window": "10s",
+  "outlier_factor": 3,
+  "outlier_min_ms": 50,
+  "outlier_min_requests": 50,
+  "outlier_error_rate": 0.2,
+  "outlier_max_frac": 0.34,
+  "outlier_eject": "30s",
+  "events": "data/lbd-events.csv",
+  "started": "2026-11-30T12:55:13+08:00"
+}
+lbd /backends:
+[
+  {
+    "addr": "192.168.0.227:8101",
+    "up": true,
+    "draining": false,
+    "ejected": false,
+    "eligible": true,
+    "inflight": 0,
+    "served": 0
+  },
+  {
+    "addr": "192.168.0.227:8102",
+    "up": true,
+    "draining": false,
+    "ejected": false,
+    "eligible": true,
+    "inflight": 0,
+    "served": 0
+  },
+  {
+    "addr": "192.168.0.227:8103",
+    "up": true,
+    "draining": false,
+    "ejected": false,
+    "eligible": true,
+    "inflight": 0,
+    "served": 0
+  }
+]
+scaler /config:
+{
+  "mode": "fixed",
+  "replicas": 3,
+  "min": 2,
+  "max": 4,
+  "target": 0.7,
+  "tolerance": 0.1,
+  "signal": "",
+  "sync": "15s",
+  "down_window": "5m0s",
+  "schedule": "",
+  "pull": "20s",
+  "quota_percent": 25,
+  "quota_period": "",
+  "memory": "128M",
+  "cpus": "2",
+  "restart": "",
+  "bin": "/home/wsd/projects/ops-lab3-2/bin/enrolld",
+  "args": "-warmup 60s -work 1000000",
+  "env": "",
+  "version": "v1",
+  "base_port": 8101,
+  "data": "/home/wsd/projects/ops-lab3-2/data",
+  "lb": "http://127.0.0.1:8090",
+  "prom": "http://127.0.0.1:9090",
+  "admin": "127.0.0.1:8091",
+  "slots": 0,
+  "node_wait": "4m0s",
+  "host": "192.168.0.227",
+  "started": "2026-11-30T12:50:25+08:00"
+}
+scaler /instances:
+[
+  {
+    "addr": "192.168.0.227:8101",
+    "version": "v1",
+    "state": "ready",
+    "created": "12:50:25",
+    "restarts": 0
+  },
+  {
+    "addr": "192.168.0.227:8102",
+    "version": "v1",
+    "state": "ready",
+    "created": "12:50:25",
+    "restarts": 0
+  },
+  {
+    "addr": "192.168.0.227:8103",
+    "version": "v1",
+    "state": "ready",
+    "created": "12:50:25",
+    "restarts": 0
+  }
+]
+结束: 2026-11-30T12:58:28+08:00

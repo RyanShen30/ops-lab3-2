@@ -19,6 +19,9 @@
 // 放不下，要等集群伸缩器加一个节点（-node-wait，默认 240 s）才开始拉镜像，相当于 Kubernetes 里 Pending 的 Pod
 // （L-11 第 17 页）。新节点只加一次，加好以后放得下其余的实例；这一次运行里不缩节点。-slots 0 表示空位不限。
 //
+// 两台主机（选做 O6，-host）：实例默认只监听 127.0.0.1。lbd 放在另一台主机上时，用 -host 给出本机的内网地址，
+// 实例监听这个地址，登记到 lbd、写进 Prometheus 目标文件的也是它；只用于同一 VPC 内、限定来源地址的场合。
+//
 // 管理接口（-admin）：GET /instances、GET /config、POST /rollout?version=v2&mode=graceful|naive（任务 D1 的滚动发布）。
 // 需要 root：systemd-run 要在系统实例里创建服务。退出时（Ctrl-C）停止自己启动的全部实例。
 package main
@@ -35,6 +38,7 @@ import (
 	"io"
 	"log"
 	"math"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -77,6 +81,7 @@ type options struct {
 	Admin      string  `json:"admin"`
 	Slots      int     `json:"slots"`
 	NodeWait   string  `json:"node_wait"`
+	Host       string  `json:"host"`
 	Started    string  `json:"started"`
 
 	sync, downWindow, pull, nodeWait time.Duration
@@ -159,6 +164,7 @@ func main() {
 	flag.StringVar(&o.Admin, "admin", "127.0.0.1:8091", "scaler 自己的管理接口")
 	flag.IntVar(&o.Slots, "slots", 0, "选做 O2：现有节点的空位数；已有这么多实例时，新实例要等加节点（-node-wait）；0 表示不限")
 	flag.DurationVar(&o.nodeWait, "node-wait", 240*time.Second, "选做 O2：加一个节点要多久（集群伸缩器发现 Pending、建机器、节点就绪）")
+	flag.StringVar(&o.Host, "host", "127.0.0.1", "选做 O6：实例监听、登记到 lbd 的地址；lbd 在另一台主机上时设为本机的内网地址")
 	flag.Parse()
 	o.Sync, o.DownWindow, o.Pull, o.NodeWait = o.sync.String(), o.downWindow.String(), o.pull.String(), o.nodeWait.String()
 	o.Started = time.Now().Format(time.RFC3339)
@@ -211,6 +217,9 @@ func (o *options) check() error {
 	}
 	if o.Slots < 0 || o.nodeWait < 0 {
 		return errors.New("-slots、-node-wait 不能为负")
+	}
+	if net.ParseIP(o.Host) == nil {
+		return errors.New("-host 应为一个 IP 地址，例如 127.0.0.1 或本机的内网地址")
 	}
 	sched, err := parseSchedule(o.Schedule)
 	if err != nil {
@@ -559,7 +568,7 @@ func (s *scaler) create(version string, assumeUp bool, why string) *instance {
 		why += fmt.Sprintf("；空位已满（%d 个），等新节点 %.0f s", s.opt.Slots, start.Sub(now).Seconds())
 	}
 	s.nodeReady = ready
-	in := &instance{port: port, addr: "127.0.0.1:" + strconv.Itoa(port), unit: fmt.Sprintf("lab3-inst-%d", port),
+	in := &instance{port: port, addr: net.JoinHostPort(s.opt.Host, strconv.Itoa(port)), unit: fmt.Sprintf("lab3-inst-%d", port),
 		version: version, state: stPulling, created: now, pullUntil: start.Add(s.opt.pull), assumeUp: assumeUp}
 	s.insts = append(s.insts, in)
 	s.logInst(in, "created", why)

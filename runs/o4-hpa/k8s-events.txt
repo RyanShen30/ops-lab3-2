@@ -1,0 +1,98 @@
+# kubectl get pods -n lab3 -o wide
+NAME                       READY   STATUS    RESTARTS   AGE     IP           NODE            NOMINATED NODE   READINESS GATES
+enrolld-5678b4d9bd-lj67m   1/1     Running   0          7m38s   10.42.0.9    ecs-5355-5d3f   <none>           <none>
+enrolld-5678b4d9bd-m2n5p   1/1     Running   0          3m53s   10.42.0.10   ecs-5355-5d3f   <none>           <none>
+enrolld-5678b4d9bd-zbfc5   1/1     Running   0          12m     10.42.0.8    ecs-5355-5d3f   <none>           <none>
+enrolld-5678b4d9bd-zw8k9   1/1     Running   0          12m     10.42.0.7    ecs-5355-5d3f   <none>           <none>
+
+# kubectl get events -n lab3（按时间排序）
+FIRST                  LAST                   COUNT    OBJECT                     REASON                         MESSAGE
+<nil>                  <nil>                  <none>   enrolld-5678b4d9bd-zw8k9   Scheduled                      Successfully assigned lab3/enrolld-5678b4d9bd-zw8k9 to ecs-5355-5d3f
+<nil>                  <nil>                  <none>   enrolld-5678b4d9bd-m2n5p   Scheduled                      Successfully assigned lab3/enrolld-5678b4d9bd-m2n5p to ecs-5355-5d3f
+<nil>                  <nil>                  <none>   enrolld-5678b4d9bd-lj67m   Scheduled                      Successfully assigned lab3/enrolld-5678b4d9bd-lj67m to ecs-5355-5d3f
+<nil>                  <nil>                  <none>   enrolld-5678b4d9bd-zbfc5   Scheduled                      Successfully assigned lab3/enrolld-5678b4d9bd-zbfc5 to ecs-5355-5d3f
+2026-11-30T05:26:58Z   2026-11-30T05:26:58Z   1        enrolld-5678b4d9bd         SuccessfulCreate               Created pod: enrolld-5678b4d9bd-zw8k9
+2026-11-30T05:26:58Z   2026-11-30T05:26:58Z   1        enrolld-5678b4d9bd-zw8k9   Created                        Container created
+2026-11-30T05:26:58Z   2026-11-30T05:26:58Z   1        enrolld-5678b4d9bd-zw8k9   Pulled                         Container image "docker.io/rancher/mirrored-library-busybox:1.37.0" already present on machine and can be accessed by the pod
+2026-11-30T05:26:58Z   2026-11-30T05:26:58Z   1        enrolld-5678b4d9bd-zw8k9   Started                        Container started
+2026-11-30T05:26:58Z   2026-11-30T05:26:58Z   1        enrolld-5678b4d9bd         SuccessfulCreate               Created pod: enrolld-5678b4d9bd-zbfc5
+2026-11-30T05:26:58Z   2026-11-30T05:26:58Z   1        enrolld                    ScalingReplicaSet              Scaled up replica set enrolld-5678b4d9bd from 0 to 2
+2026-11-30T05:26:58Z   2026-11-30T05:26:58Z   1        enrolld-5678b4d9bd-zbfc5   Started                        Container started
+2026-11-30T05:26:58Z   2026-11-30T05:26:58Z   1        enrolld-5678b4d9bd-zbfc5   Created                        Container created
+2026-11-30T05:26:58Z   2026-11-30T05:26:58Z   1        enrolld-5678b4d9bd-zbfc5   Pulled                         Container image "docker.io/rancher/mirrored-library-busybox:1.37.0" already present on machine and can be accessed by the pod
+2026-11-30T05:27:19Z   2026-11-30T05:27:19Z   1        enrolld-5678b4d9bd-zbfc5   Started                        Container started
+2026-11-30T05:27:19Z   2026-11-30T05:27:19Z   1        enrolld-5678b4d9bd-zw8k9   Started                        Container started
+2026-11-30T05:27:19Z   2026-11-30T05:27:19Z   1        enrolld-5678b4d9bd-zw8k9   Created                        Container created
+2026-11-30T05:27:19Z   2026-11-30T05:27:19Z   1        enrolld-5678b4d9bd-zbfc5   Pulled                         Container image "lab3/enrolld:v1" already present on machine and can be accessed by the pod
+2026-11-30T05:27:19Z   2026-11-30T05:27:19Z   1        enrolld-5678b4d9bd-zbfc5   Created                        Container created
+2026-11-30T05:27:19Z   2026-11-30T05:27:19Z   1        enrolld-5678b4d9bd-zw8k9   Pulled                         Container image "lab3/enrolld:v1" already present on machine and can be accessed by the pod
+2026-11-30T05:26:58Z   2026-11-30T05:27:28Z   3        enrolld                    FailedComputeMetricsReplicas   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+2026-11-30T05:26:58Z   2026-11-30T05:27:28Z   3        enrolld                    FailedGetResourceMetric        failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+2026-11-30T05:27:19Z   2026-11-30T05:27:43Z   25       enrolld-5678b4d9bd-zbfc5   Unhealthy                      Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-11-30T05:27:19Z   2026-11-30T05:27:43Z   25       enrolld-5678b4d9bd-zw8k9   Unhealthy                      Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-11-30T05:27:43Z   2026-11-30T05:31:43Z   6        enrolld                    FailedComputeMetricsReplicas   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-11-30T05:27:43Z   2026-11-30T05:31:43Z   6        enrolld                    FailedGetResourceMetric        failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+2026-11-30T05:31:58Z   2026-11-30T05:31:58Z   1        enrolld-5678b4d9bd         SuccessfulCreate               Created pod: enrolld-5678b4d9bd-lj67m
+2026-11-30T05:31:58Z   2026-11-30T05:31:58Z   1        enrolld                    ScalingReplicaSet              Scaled up replica set enrolld-5678b4d9bd from 2 to 3
+2026-11-30T05:31:58Z   2026-11-30T05:31:58Z   1        enrolld                    SuccessfulRescale              New size: 3; reason: cpu resource utilization (percentage of request) above target
+2026-11-30T05:31:59Z   2026-11-30T05:31:59Z   1        enrolld-5678b4d9bd-lj67m   Created                        Container created
+2026-11-30T05:31:59Z   2026-11-30T05:31:59Z   1        enrolld-5678b4d9bd-lj67m   Pulled                         Container image "docker.io/rancher/mirrored-library-busybox:1.37.0" already present on machine and can be accessed by the pod
+2026-11-30T05:31:59Z   2026-11-30T05:31:59Z   1        enrolld-5678b4d9bd-lj67m   Started                        Container started
+2026-11-30T05:31:31Z   2026-11-30T05:32:19Z   34       enrolld-5678b4d9bd-zw8k9   Unhealthy                      Readiness probe failed: Get "http://10.42.0.7:8080/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-11-30T05:32:20Z   2026-11-30T05:32:20Z   1        enrolld-5678b4d9bd-lj67m   Unhealthy                      Readiness probe failed: Get "http://10.42.0.9:8080/readyz": dial tcp 10.42.0.9:8080: connect: connection refused
+2026-11-30T05:32:20Z   2026-11-30T05:32:20Z   1        enrolld-5678b4d9bd-lj67m   Started                        Container started
+2026-11-30T05:32:20Z   2026-11-30T05:32:20Z   1        enrolld-5678b4d9bd-lj67m   Created                        Container created
+2026-11-30T05:32:20Z   2026-11-30T05:32:20Z   1        enrolld-5678b4d9bd-lj67m   Pulled                         Container image "lab3/enrolld:v1" already present on machine and can be accessed by the pod
+2026-11-30T05:31:33Z   2026-11-30T05:32:20Z   39       enrolld-5678b4d9bd-zbfc5   Unhealthy                      Readiness probe failed: Get "http://10.42.0.8:8080/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-11-30T05:32:21Z   2026-11-30T05:32:44Z   24       enrolld-5678b4d9bd-lj67m   Unhealthy                      Readiness probe failed: HTTP probe failed with statuscode: 503
+2026-11-30T05:35:43Z   2026-11-30T05:35:43Z   1        enrolld-5678b4d9bd         SuccessfulCreate               Created pod: enrolld-5678b4d9bd-m2n5p
+2026-11-30T05:35:43Z   2026-11-30T05:35:43Z   1        enrolld                    SuccessfulRescale              New size: 4; reason: cpu resource utilization (percentage of request) above target
+2026-11-30T05:35:43Z   2026-11-30T05:35:43Z   1        enrolld                    ScalingReplicaSet              Scaled up replica set enrolld-5678b4d9bd from 3 to 4
+2026-11-30T05:35:44Z   2026-11-30T05:35:44Z   1        enrolld-5678b4d9bd-m2n5p   Started                        Container started
+2026-11-30T05:35:44Z   2026-11-30T05:35:44Z   1        enrolld-5678b4d9bd-m2n5p   Created                        Container created
+2026-11-30T05:35:44Z   2026-11-30T05:35:44Z   1        enrolld-5678b4d9bd-m2n5p   Pulled                         Container image "docker.io/rancher/mirrored-library-busybox:1.37.0" already present on machine and can be accessed by the pod
+2026-11-30T05:36:05Z   2026-11-30T05:36:05Z   1        enrolld-5678b4d9bd-m2n5p   Created                        Container created
+2026-11-30T05:36:05Z   2026-11-30T05:36:05Z   1        enrolld-5678b4d9bd-m2n5p   Pulled                         Container image "lab3/enrolld:v1" already present on machine and can be accessed by the pod
+2026-11-30T05:36:05Z   2026-11-30T05:36:05Z   1        enrolld-5678b4d9bd-m2n5p   Unhealthy                      Readiness probe failed: Get "http://10.42.0.10:8080/readyz": dial tcp 10.42.0.10:8080: connect: connection refused
+2026-11-30T05:36:05Z   2026-11-30T05:36:05Z   1        enrolld-5678b4d9bd-m2n5p   Started                        Container started
+2026-11-30T05:36:06Z   2026-11-30T05:36:29Z   24       enrolld-5678b4d9bd-m2n5p   Unhealthy                      Readiness probe failed: HTTP probe failed with statuscode: 503
+
+# kubectl describe hpa -n lab3 enrolld
+Name:                                                  enrolld
+Namespace:                                             lab3
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Mon, 30 Nov 2026 13:26:58 +0800
+Reference:                                             Deployment/enrolld
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  7% (19m) / 70%
+Min replicas:                                          2
+Max replicas:                                          4
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods     Value: 4    Period: 15 seconds
+      - Type: Percent  Value: 100  Period: 15 seconds
+  Scale Down:
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+Deployment pods:       4 current / 4 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange   the desired count is within the acceptable range
+  ScaledToZero    False   NotScaledToZero      the HPA controller did not scale the workload to zero
+Events:
+  Type     Reason                        Age                  From                       Message
+  ----     ------                        ----                 ----                       -------
+  Warning  FailedGetResourceMetric       12m (x3 over 12m)    horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedComputeMetricsReplicas  12m (x3 over 12m)    horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedGetResourceMetric       7m53s (x6 over 11m)  horizontal-pod-autoscaler  failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Warning  FailedComputeMetricsReplicas  7m53s (x6 over 11m)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Normal   SuccessfulRescale             7m38s                horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             3m53s                horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
