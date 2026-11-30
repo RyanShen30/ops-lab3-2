@@ -502,4 +502,4 @@ D2 中三个实例第一次在同一秒被 OOM 杀死（第 62 秒），8101 与
 | GitHub 用户名 | 负责的部分 |
 |---|---|
 | ashkirakira | 任务 D（D1 直接替换与排空加就绪、D2 自愈与告警查询，`runs/d1-naive`、`runs/d1-graceful`、`runs/d2-heal`）；第 5 节；第 6 节问题 4 |
-| <用户名> | <填写> |
+| Shundi-Wu | 选做 O1、O2、O3、O5（第 7 节；`runs/o1-*`、`runs/o2-*`、`runs/o3-*`、`runs/o5-*`；scaler 的 `-slots`、`-node-wait`；`scripts/o2.sh`、`o3.sh`、`o5.sh`、`run3-haproxy.sh`、`haproxy-events.sh`；`deploy/haproxy.cfg`、`queries-o3.txt`） |
