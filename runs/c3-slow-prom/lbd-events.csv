@@ -1,0 +1,3 @@
+unix_ms,time,event,addr,detail
+1796028687997,16:51:27.997,127.0.0.1:8102,down,"连续失败 3 次：Get ""http://127.0.0.1:8102/readyz"": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+1796028689497,16:51:29.497,127.0.0.1:8102,up,连续成功 2 次

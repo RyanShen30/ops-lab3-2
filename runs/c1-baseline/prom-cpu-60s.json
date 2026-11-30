@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"instance":"127.0.0.1:8103","job":"instances"},"value":[1796028467,"0.11955479999999997"]},{"metric":{"instance":"127.0.0.1:8101","job":"instances"},"value":[1796028467,"0.11923279999999999"]},{"metric":{"instance":"127.0.0.1:8102","job":"instances"},"value":[1796028467,"0.11915044"]}]}}

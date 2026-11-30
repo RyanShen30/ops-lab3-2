@@ -1,0 +1,62 @@
+名字: c1-baseline
+开始: 2026-11-30T16:46:37+08:00
+主机: Linux 6.8.0-147-generic x86_64
+CPU: 4 个逻辑核；General Purpose Processor
+内存: 7556 MiB，available 6312 MiB
+systemd: systemd 255 (255.4-1ubuntu8.18) (user slice, CPUQuota=25%, MemoryMax=128M, taskset -c 2)
+loadgen: 绑定的核 0-1；缺口阈值 0.2s
+仓库提交: ba2ca03
+压测命令: bin/loadgen -slo 0.2s -stop-below 0 -url http://127.0.0.1:8080/api/courses/1 -plan 172@90s
+lbd /config:
+{
+  "addr": "127.0.0.1:8080",
+  "admin": "127.0.0.1:8090",
+  "policy": "rr",
+  "check_path": "/readyz",
+  "check_interval": "1s",
+  "check_timeout": "500ms",
+  "fall": 3,
+  "rise": 2,
+  "timeout": "2s",
+  "outlier": false,
+  "outlier_window": "10s",
+  "outlier_factor": 3,
+  "outlier_min_ms": 50,
+  "outlier_min_requests": 50,
+  "outlier_error_rate": 0.2,
+  "outlier_max_frac": 0.34,
+  "outlier_eject": "30s",
+  "events": "/tmp/lab3-recheck/lbd-events.csv",
+  "started": "2026-11-30T16:45:00+08:00"
+}
+lbd /backends:
+[
+  {
+    "addr": "127.0.0.1:8101",
+    "up": true,
+    "draining": false,
+    "ejected": false,
+    "eligible": true,
+    "inflight": 0,
+    "served": 0
+  },
+  {
+    "addr": "127.0.0.1:8102",
+    "up": true,
+    "draining": false,
+    "ejected": false,
+    "eligible": true,
+    "inflight": 0,
+    "served": 0
+  },
+  {
+    "addr": "127.0.0.1:8103",
+    "up": true,
+    "draining": false,
+    "ejected": false,
+    "eligible": true,
+    "inflight": 0,
+    "served": 0
+  }
+]
+结束: 2026-11-30T16:48:17+08:00
