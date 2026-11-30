@@ -501,5 +501,7 @@ D2 中三个实例第一次在同一秒被 OOM 杀死（第 62 秒），8101 与
 
 | GitHub 用户名 | 负责的部分 |
 |---|---|
+| RyanShen30 | 任务 0（仓库初始化、环境核验与构建测试，`runs/task0`）；任务 A（A1 配额算术、A2 节流与 p99 及 PromQL、A3 OOM 与校准，`runs/a1-*`、`runs/a2-*`、`runs/a3-*`、`deploy/queries-red.txt`）；第 1～2 节；第 6 节问题 1 |
+| Liuxiang400 | 任务 B（B0 单实例能力、B1～B3 伸缩方案对照与控制环实测，`runs/b0-*`、`runs/b1-fixed`、`runs/b2-*`、`runs/b3-sched`）；任务 C（C1～C3 故障注入与离群摘除，`runs/c1-stop`、`runs/c2-*`、`runs/c3-*`）；第 3～4 节；第 6 节问题 2、问题 3 |
 | ashkirakira | 任务 D（D1 直接替换与排空加就绪、D2 自愈与告警查询，`runs/d1-naive`、`runs/d1-graceful`、`runs/d2-heal`）；第 5 节；第 6 节问题 4 |
 | Shundi-Wu | 选做 O1、O2、O3、O5（第 7 节；`runs/o1-*`、`runs/o2-*`、`runs/o3-*`、`runs/o5-*`；scaler 的 `-slots`、`-node-wait`；`scripts/o2.sh`、`o3.sh`、`o5.sh`、`run3-haproxy.sh`、`haproxy-events.sh`；`deploy/haproxy.cfg`、`queries-o3.txt`） |
